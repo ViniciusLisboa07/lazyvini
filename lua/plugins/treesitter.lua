@@ -6,7 +6,10 @@ return {
     local languages = { "lua", "javascript", "ruby" }
 
     require("nvim-treesitter").setup()
-    require("nvim-treesitter").install(languages)
+
+    if vim.fn.executable("tree-sitter") == 1 then
+      require("nvim-treesitter").install(languages)
+    end
 
     vim.api.nvim_create_autocmd("FileType", {
       pattern = languages,
